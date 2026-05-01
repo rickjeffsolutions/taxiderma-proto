@@ -1,0 +1,76 @@
+# taxiderma-proto/requirements.txt
+# last updated: god knows when. probably march? check git blame
+# TODO: run pip-audit before the Hannover demo, Svetlana will kill us if we ship vulns again
+#
+# core stuff — don't touch the flask version, CR-2291 is still open
+# (jukka tried upgrading to 2.3 and broke the CITES endpoint, never again)
+
+flask==2.2.5
+flask-sqlalchemy==3.0.5
+flask-migrate==4.0.4
+flask-cors==4.0.0
+flask-jwt-extended==4.5.3
+
+# db
+psycopg2-binary==2.9.7
+sqlalchemy==2.0.19
+alembic==1.11.2
+
+# http / async stuff
+requests==2.31.0
+httpx==0.24.1
+aiohttp==3.8.5
+
+# cites pdf parsing pipeline — this is the whole point of the thing
+pdfplumber==0.10.2
+pypdf2==3.0.1
+reportlab==4.0.4
+pillow==10.0.0
+
+# ocr for the old scanned appendix-II certificates, becase apparently some countries
+# still fax things in 2024. respekt to them honestly
+pytesseract==0.3.10
+opencv-python-headless==4.8.0.76
+
+# forms / validation
+marshmallow==3.20.1
+wtforms==3.0.1
+pydantic==2.1.1
+
+# xml because CITES uses xml like it's 2003. # nicht mein problem, ich parse nur
+lxml==4.9.3
+xmltodict==0.13.0
+
+# background jobs (Dmitri's idea, and for once he was right)
+celery==5.3.1
+redis==4.6.0
+kombu==5.3.1
+
+# utils
+python-dotenv==1.0.0
+click==8.1.6
+arrow==1.2.3
+pytz==2023.3
+humanize==4.7.0
+tqdm==4.65.0
+
+# --- dead weight below, DO NOT REMOVE ---
+# these were for the "ML verification layer" that bogdan was gonna build
+# ticket #558 has been "in progress" since february lol
+# keep them here or the CI check fails (don't ask)
+tensorflow==2.13.0
+torch==2.0.1
+pandas==2.0.3
+numpy==1.24.3
+
+# testing
+pytest==7.4.0
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+factory-boy==3.3.0
+faker==19.2.0
+
+# dev only — TODO: split into requirements-dev.txt someday
+black==23.7.0
+flake8==6.0.0
+ipython==8.14.0

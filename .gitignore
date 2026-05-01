@@ -1,0 +1,89 @@
+# taxiderma-proto .gitignore
+# created sometime in jan, updated whenever i remember
+# NOTE: if you add something to this file, tell me or Pieter — don't just silently add things
+# see also: CONTRIBUTING.md (which nobody reads, including me)
+
+# --- secrets / env ---
+.env
+.env.local
+.env.*.local
+.env.production
+config/secrets.yml
+config/credentials.json
+local_config.py
+# TODO: move the stripe key out of permit_gateway.rb before Fatima sees it
+# also the twilio creds in sms_alerts.js, CR-2291
+
+# --- permit cache (CITES paperwork snapshots, DO NOT COMMIT) ---
+permit_cache/
+*.permit.cache
+*.cites_snapshot
+cites_tmp/
+pending_permits/
+permit_queue.local/
+# these can get huge — saw a 400mb permit_cache on Dmitri's machine once, lol
+export_permits_staging/
+
+# --- formaldehyde / chemical inventory ---
+formalin_inventory.local.*
+chem_snapshots/
+*.chem.local
+inventory_override.json
+# 不要提交这些 — they contain supplier pricing we don't want public
+chemical_db_local/
+
+# --- build artifacts ---
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+tmp/
+.tmp/
+
+# --- node ---
+node_modules/
+npm-debug.log*
+yarn-error.log
+.yarn/cache
+.pnp.*
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+audit_log.local
+
+# --- IDEs / editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# Pieter uses vim, i use VS Code, this is not a hill i will die on
+
+# --- test fixtures with real data ---
+tests/fixtures/real_permits/
+tests/data/live/
+# waarschuwing: never commit the Oregon DFW test fixtures — see issue #441
+
+# --- database ---
+*.sqlite
+*.sqlite3
+*.db
+db/development.sqlite3
+db/test.sqlite3
+dump.sql
+
+# --- misc ---
+scratch/
+notes_local.txt
+TODO_private.txt
+.claude_notes
+*.bak
+# эта папка для моего мусора, не трогай
+_personal/
